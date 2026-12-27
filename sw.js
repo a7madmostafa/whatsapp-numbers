@@ -1,8 +1,8 @@
-const CACHE = 'numbers-v1';
-const FILES = ['./', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'icon-maskable-512.png', 'apple-touch-icon.png'];
+const CACHE = 'numbers-v2';
+const FILES = ['./', 'manifest.webmanifest', 'alo-192.png', 'alo-512.png', 'alo-maskable-512.png', 'alo-apple-180.png'];
 
 self.addEventListener('install', event => {
-  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)).then(() => self.skipWaiting()));
+  event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES.map(f => new Request(f, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', event => {
