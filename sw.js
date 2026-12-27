@@ -1,4 +1,4 @@
-const CACHE = 'numbers-v2';
+const CACHE = 'numbers-v3';
 const FILES = ['./', 'manifest.webmanifest', 'alo-192.png', 'alo-512.png', 'alo-maskable-512.png', 'alo-apple-180.png'];
 
 self.addEventListener('install', event => {
